@@ -28,9 +28,12 @@ $(document).ready(function () {
             icon: "success",
             draggable: true,
             timer: 1500,
+          }).then(() => {
+            // esto se ejecuta cuando la alerta se cierra (por timer o por clic)
+            location.reload();
           });
-          console.log (data,"se registro con exito");
-          location.reload();
+          console.log(data, "se registro con exito muetra en la consola");
+          //location.reload(); 
         } else {
           Swal.fire({
             title: "Error",
@@ -52,10 +55,25 @@ $(document).ready(function () {
         });
       });
   });
+
+
+  $(document).on("click", ".deleteUser", function () {
+
+    const userid = $(this).attr('data-id-user');
+    console.log("deleteUser function called",userid);
+
+
+
+
+  });
+
+
   $(document).on("click", ".editUser", function () {
     console.log("editUser function called");
+
   });
-  $(document).on("click", ".deleteUser", function () {
-    console.log("deleteUser function called");
-  });
+
+
+
+
 });

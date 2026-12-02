@@ -46,8 +46,39 @@
                                             </select>
                                         </td>
                                         <td><button type="button" class="btn btn-success editUser" data-id-user=""><i class="bi bi-pencil-square"></i></button></td>
-                                            <td><button type="button" class="btn btn-danger deleteUser" data-id-user=""><i class="bi bi-trash-fill"></i></button></td>
+                                        <td><button type="button" class="btn btn-danger deleteUser" data-id-user=""><i class="bi bi-trash-fill"></i></button></td>
                                     </tr>
+                                </tbody>
+                                <!-- //tabl dinamica  -->
+                                <tbody>
+                                    <?php foreach ($allUsers as $user): ?>
+                                        <tr>
+                                            
+                                            <td><?= $user->name ?></td>
+                                            <td><?= $user->lastname ?></td>
+                                            <td><?= $user->addres?></td>
+                                            <td><?= $user->mail?></td>
+                                            <td>
+                                            <select class="form-select" aria-label="Default select example">
+                                                <option selected disabled> Seleccionar una opción</option>
+                                                <?php foreach ($statusTypes as $status) : ?>
+                                                    <option value="<?= $status->id_users_status ?>"><?= $status->status_description ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        </td>
+                                            
+                                            <td>
+                                                <button type="button" class="btn btn-success editUser" data-id-user="<?= $user->id_users ?>">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-danger deleteUser" data-id-user="<?= $user->id_users ?>">
+                                                    <i class="bi bi-trash-fill"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
 
@@ -77,11 +108,8 @@
                             <input type="email" class="form-control" id="mail">
                         </div>
                         <div class="text-center">
-<<<<<<< HEAD
-                            <br> 
-=======
->>>>>>> main
-                            <button class="btn btn-primary btnSaveUser" id="btnActionUser">Guardar</button>
+                            <br>
+                            <button type="button" class="btn btn-primary btnSaveUser" id="btnActionUser">Guardar</button>
                             <button class="btn btn-secondary clearForm">Limpiar</button>
                         </div>
 

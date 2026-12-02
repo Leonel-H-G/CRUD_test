@@ -39,6 +39,18 @@
                                         <td><span class="badge bg-success">Activo</span></td>
                                     </tr>
                                 </tbody>
+                                  <tbody>
+                                    <?php foreach ($allUsers as $user): ?>
+                                        <tr>
+                                            
+                                            <td><?= $user->name ?></td>
+                                            <td><?= $user->lastname ?></td>
+                                            <td><?= $user->addres?></td>
+                                            <td><?= $user->mail?></td>
+                                            <td><span class="badge bg-success">Activo</span></td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
                             </table>
 
                         </div>
